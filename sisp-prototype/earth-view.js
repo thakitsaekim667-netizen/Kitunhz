@@ -40,16 +40,15 @@ export async function createEarthView(stage, onUnavailable) {
         if (material.map) material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       }
     });
-    let ready = true, previousSize = '';
+    let ready = true, visible = false, previousSize = '';
     element.addEventListener('webglcontextlost', event => {
       event.preventDefault(); ready = false; element.hidden = true; onUnavailable();
     });
     return {
       get ready() { return ready; },
-      setVisible(visible) { element.hidden = !visible || !ready; },
+      setVisible(value) { visible = value; element.hidden = !visible || !ready; },
       render({ longitude, tilt, width, height, radius }) {
-        if (!ready || !width || !height) return;
-        element.hidden = false;
+        if (!ready || !visible || !width || !height) return;
         const size = width + ':' + height;
         if (previousSize !== size) {
           renderer.setSize(width, height, false);
