@@ -38,3 +38,13 @@
 }
 @media screen{select{background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}}
 @media screen{header .brand:hover{color:#fff}}
+
+/* Decorative backgrounds are static and leave data surfaces opaque. */
+@media screen{
+ body{background-color:#edf3fa;background-image:radial-gradient(ellipse at 0% 18%,#71bff12b,transparent 45%),radial-gradient(ellipse at 100% 50%,#ebc9661c,transparent 40%),url('/assets/sisp-contours.svg');background-size:100% 1400px,100% 1800px,780px 780px;background-repeat:no-repeat,no-repeat,repeat}
+ .hero{background-color:#081b3a;background-image:linear-gradient(90deg,#081b3afa 5%,#081b3ae8 32%,#081b3a8c 68%,#081b3a55),url('/assets/sisp-world-background.svg'),radial-gradient(ellipse at 78% 50%,#1b4c79,#081b3a 75%);background-position:center,right center,center;background-size:cover,auto 165%,cover;background-repeat:no-repeat}
+ .hero-note{background:#081b3a80;padding:16px 20px;border-radius:0 8px 8px 0;backdrop-filter:blur(3px)}
+ .about{background-color:#e7eff8;background-image:linear-gradient(110deg,#e7eff8ee,#edf4fbd4),url('/assets/sisp-contours.svg');background-size:cover,600px 600px}
+ @media(max-width:850px){.hero{background-size:cover,auto 135%,cover;background-position:center,65% center,center}}
+ @media(max-width:560px){body{background-size:100% 1100px,100% 1500px,520px 520px}.hero{background-image:linear-gradient(90deg,#081b3af5,#081b3ac4 60%,#081b3a99),url('/assets/sisp-world-background.svg'),radial-gradient(ellipse at 78% 50%,#1b4c79,#081b3a 75%);background-position:center,72% center,center}}
+}
