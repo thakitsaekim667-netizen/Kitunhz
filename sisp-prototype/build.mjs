@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-const files=['index.html','style.css','app.js','globe-motion.js','disaster-center.js','hazards.js','earth-view.js','vendor/three.module.js','vendor/GLTFLoader.js','vendor/BufferGeometryUtils.js','vendor/THREE-LICENSE.txt','assets/earth.glb','assets/earth-attribution.txt','data.js','guide.html','assets/world.geojson','assets/thailand.geojson','assets/inspiration.jpg'];
+const files=['index.html','style.css','app.js','globe-motion.js','disaster-center.js','hazards.js','earth-view.js','thailand-view.js','provinces.js','assets/thailand.glb','assets/thailand-model-info.txt','vendor/three.module.js','vendor/GLTFLoader.js','vendor/BufferGeometryUtils.js','vendor/THREE-LICENSE.txt','assets/earth.glb','assets/earth-attribution.txt','data.js','guide.html','assets/world.geojson','assets/thailand.geojson','assets/inspiration.jpg'];
 const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',geojson:'application/geo+json',jpg:'image/jpeg',pdf:'application/pdf',glb:'model/gltf-binary',txt:'text/plain; charset=utf-8'};
 const assets={};for(const file of files){const data=await fs.readFile(file);assets['/'+file]={type:types[file.split('.').pop()],body:data.toString('base64')};}
 assets['/']=assets['/index.html'];

@@ -1,0 +1,10 @@
+Thailand.glb supplied by the user (generator metadata: Tripo).
+Original source: 161,856,112 bytes; 2,499,950 vertices; 4,804,508 triangles.
+Web derivative: 1,518,656 bytes; 23,099 vertices; 28,824 triangles.
+Processed using glTF Transform and meshoptimizer; textures resized to 1024px.
+Original file in Downloads is unchanged.
+
+This is an artistic 3D model without a geographic coordinate reference system.
+Pin positions on the 3D surface are an approximate visual fit, not survey data.
+Province names and geographic interior points come from assets/thailand.geojson.
+News/weather selection uses those geographic points, not the model coordinates.
