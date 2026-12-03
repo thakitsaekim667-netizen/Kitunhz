@@ -1,0 +1,20 @@
+<section id="disasters" class="disaster-section" aria-labelledby="disasterTitle">
+  <div class="section-top"><div><span class="eyebrow">DISASTER WATCH & VISUAL REPORT</span><h2 id="disasterTitle">ศูนย์ติดตามและแจ้งเตือนภัยพิบัติ</h2></div><a class="document-link" href="#hazardReport">ดูรายงานภาพรวม</a></div>
+  <div class="hazard-banner"><span class="hazard-mark" aria-hidden="true">△</span><div><strong id="hazardHeadline">กำลังตรวจสอบรายงานภัยพิบัติ…</strong><p>ระดับสีตามที่ GDACS / USGS ประเมิน ไม่ใช่ประกาศอพยพหรือระบบแจ้งเตือนฉุกเฉินของไทย</p></div><button id="hazardRefresh">⟳ ตรวจสอบล่าสุด</button></div>
+  <div class="hazard-status" id="hazardStatus" role="status">กำลังเชื่อมต่อแหล่งข้อมูล</div>
+  <div class="hazard-filters"><label>ประเภทภัย<select id="hazardType"><option value="all">ทุกประเภทภัย</option></select></label><label>ระดับจากต้นทาง<select id="hazardLevel"><option value="all">ทุกระดับ</option></select></label><label class="hazard-check"><input type="checkbox" id="unreadHazards">เฉพาะที่ยังไม่รับทราบ</label><button id="hazardWatch" aria-pressed="false">ติดตามรายการใหม่ในหน้าเว็บ</button></div>
+  <p class="hazard-scope" id="hazardScope"></p>
+  <p class="hazard-method">อัปเดตทุก 5 นาทีขณะเปิดหน้านี้ · การติดตามจะแจ้งเฉพาะรายการใหม่หรือการเพิ่มเป็นระดับแดง/ส้มหลังเปิดติดตาม · ปิดหน้าแล้วไม่มีการส่งแจ้งเตือน</p>
+  <div id="hazardNotification" class="hazard-notification" role="status" hidden></div>
+  <div class="hazard-layout"><div><div class="hazard-list-heading"><h3>รายงานเรียงตามระดับและเวลาอัปเดต</h3><span id="hazardCount" class="count">0</span></div><div id="hazardList" class="hazard-list" aria-live="polite"></div><button id="hazardMore" class="load-more" hidden>แสดงรายงานเพิ่ม</button></div>
+  <div id="hazardReport" class="hazard-report panel"><div class="panel-heading"><div><span class="eyebrow">VISUAL SITUATION REPORT</span><h3>ภาพรวมภัยพิบัติตามตัวกรอง</h3></div></div><div class="hazard-metrics"><div><strong id="hazardTotal">—</strong><span>รายงานจากต้นทาง</span></div><div><strong id="hazardPriority">—</strong><span>ระดับแดง / ส้ม</span></div><div><strong id="hazardUnknown">—</strong><span>ยังไม่ประเมินระดับ</span></div></div>
+    <h4>จำนวนรายงานตามประเภทภัย</h4><div id="hazardTypeChart" class="hazard-bar-chart" role="img" aria-label="จำนวนรายงานภัยพิบัติแยกตามประเภท"></div>
+    <h4>ระดับที่ต้นทางประเมิน</h4><div id="hazardLevelChart" class="hazard-level-chart" role="img" aria-label="จำนวนรายงานแยกตามระดับสี"></div>
+    <h4>วันที่อัปเดตรายงานล่าสุด (เวลาไทย)</h4><div id="hazardDateChart" class="hazard-bar-chart" role="img" aria-label="จำนวนรายงานตามวันที่อัปเดตล่าสุด"></div>
+    <p class="hazard-method">นับรายการจากแต่ละแหล่ง จึงอาจเป็นเหตุเดียวกัน ไม่ใช่จำนวนภัยที่เกิดจริงหรือแนวโน้มภัยทั้งโลก · สีจาก GDACS และ PAGER ของ USGS มีเกณฑ์ประเมินต่างกัน · ไม่ทราบระดับ ≠ ไม่มีความเสี่ยง</p>
+    <div class="hazard-export"><button id="hazardCSV">ดาวน์โหลดรายงาน CSV</button><button id="hazardPrint">พิมพ์ / บันทึก PDF</button></div><p id="hazardReportTime" class="hazard-method"></p>
+  </div></div>
+  <div id="hazardPrintTable"></div>
+  <div class="hazard-sources">แหล่งข้อมูล: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">Global Disaster Awareness and Coordination System (GDACS)</a> · <a href="https://earthquake.usgs.gov/data/pager/" target="_blank" rel="noopener">USGS PAGER</a> · วันที่กรองคือวันอัปเดตรายงาน ไม่ใช่วันเริ่มภัย · ไม่มีรายการในตัวกรองไม่ได้แปลว่าไม่มีภัย</div>
+  <dialog id="hazardDialog"><div class="dialog-header"><h2>รายละเอียดรายงานภัยพิบัติ</h2><button id="hazardClose" aria-label="ปิดรายละเอียดภัยพิบัติ">×</button></div><div id="hazardDetail"></div></dialog>
+</section>
