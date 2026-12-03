@@ -63,3 +63,5 @@
  @media(max-width:850px){.observatory,.disaster-section,.news-section{padding:22px}.about,.contact{padding:30px 24px}}
  @media(max-width:560px){body::before{background-size:cover,cover,580px 580px,cover}.observatory,.disaster-section,.news-section{padding:16px 12px;border-radius:12px}.disaster-section,.news-section{margin-top:22px}.news-section{margin-bottom:24px}.about,.contact{padding:28px 20px;border-radius:12px;margin-bottom:24px}body>article{margin:16px 4%;width:92%;padding:28px 18px}}
 }
+
+@media screen{.toolbar{flex-wrap:wrap}.thai-news-button{background:#fff3c6;border-color:#d6b44c;color:#183f72;font-weight:600}.thai-news-button:hover{background:#ffe69a}}
