@@ -1,0 +1,10 @@
+Earth — Akshat
+Original: https://sketchfab.com/3d-models/earth-41fc80d85dfd480281f21b74b2de2faa
+Author: https://sketchfab.com/shooter24994
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The supplied earth.glb was adapted for web delivery: embedded JPEG resized from
+8192x4096 to 2048x1024 and recompressed; diffuse-only legacy specular/glossiness
+material migrated to core glTF PBR. Original mesh, UVs and transforms preserved.
+Rendered using Three.js (MIT), see /vendor/THREE-LICENSE.txt.
