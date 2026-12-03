@@ -82,3 +82,14 @@
  .card-art .art-icon .category-icon{width:54px;height:54px}
  @media(max-width:560px){.categories{gap:4px 8px}.categories button{gap:5px}.categories .category-icon{width:20px;height:20px}.card-art{height:112px;padding:20px}.card-art .art-icon{flex-basis:68px;height:68px}.card-art .art-icon .category-icon{width:48px;height:48px}}
 }
+
+/* Custom map cursors never apply to the document, controls or empty canvas. */
+canvas,canvas:active{cursor:auto}
+#globe,.thai-model-stage .thailand-model{cursor:default}
+#globe[data-map-hover=true],.thai-model-stage .thailand-model[data-map-hover=true]{cursor:url('/assets/cursors/map-explore.svg') 16 16,crosshair}
+#globe[data-country-hover],.thai-province-pin,#thaiMap .province,#thaiMap .pin{cursor:url('/assets/cursors/map-pin.svg') 16 28,pointer}
+#globe[data-map-dragging=true]{cursor:grabbing}
+.world-country-picker{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:#eaf3fd;border-top:1px solid #d4e1ee;padding:16px 24px}
+.world-country-picker[hidden]{display:none!important}
+.world-country-picker label{font-size:14px;color:#225f96}.world-country-picker select{font-size:14px;min-width:190px;flex:1}.world-country-picker>span{font-size:12px;color:#5b7188}.world-country-picker small{flex-basis:100%;font-size:11px;color:#5b7188}
+@media(max-width:560px){.world-country-picker{padding:14px;gap:8px}.world-country-picker select{flex-basis:100%;min-width:0;width:100%}.world-country-picker>span{margin-left:auto}}

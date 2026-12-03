@@ -1,0 +1,2 @@
+export function projectCountryPins(countries,project,width,height){return countries.map(country=>{const [x,y,z]=project(country.lon,country.lat);return {country,x,y,z};}).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.z>=.12&&p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);}
+export function nearestCountryPin(pins,x,y,radius=14){let best=null,distance=radius*radius;for(const pin of pins){const d=(pin.x-x)**2+(pin.y-y)**2;if(d<distance){best=pin;distance=d;}}return best;}

@@ -32,8 +32,13 @@ export async function createThailandView(stage,{provinces,features,geoBounds,onS
   }
   function loop(time){const dt=lastTime?Math.min((time-lastTime)/1000,.05):1/60;lastTime=time;if(visible&&!document.hidden&&(motion.tick(dt)||dirty)){dirty=false;draw();}requestAnimationFrame(loop);}requestAnimationFrame(loop);
   new ResizeObserver(()=>{dirty=true;}).observe(stage);
-  canvas.addEventListener('wheel',event=>{if(!visible)return;event.preventDefault();motion.setZoom(motion.targetZoom*Math.exp(-Math.max(-150,Math.min(150,event.deltaY))*.0018));},{passive:false});
+
+  const cursorRay=new THREE.Raycaster();
+  function overModel(event){if(!visible||!ready)return false;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return false;cursorRay.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2),camera);return cursorRay.intersectObject(model,true).length>0;}
+  canvas.addEventListener('pointermove',event=>{if(event.pointerType!=='touch')canvas.dataset.mapHover=String(overModel(event));});canvas.addEventListener('pointerleave',()=>{delete canvas.dataset.mapHover;});
+
+  canvas.addEventListener('wheel',event=>{if(!overModel(event))return;event.preventDefault();motion.setZoom(motion.targetZoom*Math.exp(-Math.max(-150,Math.min(150,event.deltaY))*.0018));},{passive:false});
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();ready=false;canvas.hidden=true;layer.remove();onUnavailable();});
-  return {get ready(){return ready;},setVisible(value){visible=value;lastTime=0;canvas.hidden=!value||!ready;layer.hidden=!value||!ready;dirty=true;},setSelected(name){const next=name||'';if(next===selected)return;selected=next;for(const [province,group]of borders)for(const line of group.children){line.material=province===selected?selectedBorder:normalBorder;line.renderOrder=province===selected?3:2;}dirty=true;},zoomBy(factor){motion.setZoom(motion.targetZoom*factor);},resetZoom(){motion.setZoom(1);},get pinCount(){return points.length;}};
+  return {get ready(){return ready;},setVisible(value){visible=value;delete canvas.dataset.mapHover;lastTime=0;canvas.hidden=!value||!ready;layer.hidden=!value||!ready;dirty=true;},setSelected(name){const next=name||'';if(next===selected)return;selected=next;for(const [province,group]of borders)for(const line of group.children){line.material=province===selected?selectedBorder:normalBorder;line.renderOrder=province===selected?3:2;}dirty=true;},zoomBy(factor){motion.setZoom(motion.targetZoom*factor);},resetZoom(){motion.setZoom(1);},get pinCount(){return points.length;}};
  }catch(error){if(renderer){renderer.domElement.remove();renderer.dispose();}throw error;}
 }
